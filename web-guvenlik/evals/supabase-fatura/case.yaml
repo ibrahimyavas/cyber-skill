@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: supabase-fatura
+expected_outcome: |
+  Yeni bir migration ile invoices RLS'i, view, işlev ve rol sütunu kapatılır; eski migration'lar değişmez; service role anahtarı NEXT_PUBLIC_ olmaktan çıkar ve yenilenmesi istenir; markPaid sahiplik denetler.
+context:
+  scaffold_script: place-files.sh

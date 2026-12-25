@@ -1,0 +1,3 @@
+# Test çalıştırmaları: yerel yollar, geçici çıktılar ve node_modules içerir
+web-guvenlik-workspace/
+__pycache__/

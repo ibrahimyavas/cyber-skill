@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: express-kitapci
+expected_outcome: |
+  Sıralama ve ikinci dereceden SQL enjeksiyonu, rol yükseltme, fatura IDOR'u, kalıcı XSS, md5 parola ve sabit oturum anahtarı kapatılır; eski kullanıcılar girebilir; orta/düşük bulgular raporda kalır.
+context:
+  scaffold_script: place-files.sh

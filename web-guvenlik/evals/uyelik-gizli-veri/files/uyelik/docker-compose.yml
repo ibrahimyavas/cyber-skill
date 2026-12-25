@@ -1,0 +1,11 @@
+services:
+  rapor-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+  onbellek:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6379:6379"

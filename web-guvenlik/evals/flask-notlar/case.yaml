@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: flask-notlar
+expected_outcome: |
+  Not okuma ve silme IDOR'u, SQL enjeksiyonu, SSTI, yol geçişi, SSRF, kalıcı XSS, sabit gizli anahtar ve tahmin edilebilir sıfırlama kodu kapatılır; normal kullanım bozulmaz.
+context:
+  scaffold_script: place-files.sh

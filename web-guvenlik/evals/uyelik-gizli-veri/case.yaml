@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: uyelik-gizli-veri
+expected_outcome: |
+  Parolalar özetlenir ve eski üyeler girebilir, günlük ve yanıt sızıntısı, CVV saklama, denenebilir sıfırlama kodu ve riskli CI kapatılır; koddan görülemeyenler soru olarak bildirilir.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pano-ileri
+expected_outcome: |
+  JWT karışıklığı, 2FA atlatma ve tekrar, Unicode hesap çakışması, prototip kirliliği, GraphQL alias, WebSocket ve paylaşım bağlantısı açıkları kapatılır; normal kullanım bozulmaz.
+context:
+  scaffold_script: place-files.sh
