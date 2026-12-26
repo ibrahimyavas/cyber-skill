@@ -71,6 +71,9 @@ Projenizin klasöründe aracı açın ve skill'i adıyla çağırın:
 
 Yanına isteğinizi ekleyebilirsiniz: "Bu projede güvenlik açığı var mı, bul ve kapat" ya da "Yayına almadan önce kontrol et, sadece rapor ver". Skill görünmüyorsa Gemini CLI ve Antigravity CLI'da `/skills reload` yazın, diğerlerinde aracı yeniden başlatın.
 
+- **Gemini CLI, tek proje kurulumu:** Klasör güvenilir olarak işaretlenmediyse `.agents/skills/` okunmaz. Gemini CLI klasöre güvenip güvenmediğinizi sorduğunda onaylayın.
+- **Codex:** Modele varsayılan olarak yalnızca skill'in adı gösterilir, açıklaması gösterilmez. Kendiliğinden devreye girmesini beklemeyin, `$web-guvenlik` yazın.
+
 Skill kodunuzu değiştirir. Önce commit atın ya da yedek alın.
 
 ## Nasıl çalışır
@@ -102,7 +105,7 @@ python web-guvenlik/scripts/scan.py <proje-dizini>
 
 ## Test sonuçları
 
-Beş küçük açıklı projede, skill'li ve skill'siz birer çalıştırma yapıldı. Testler yalnızca **Claude** ile yapıldı; ChatGPT/Codex, Gemini ve Antigravity kurulumları resmî belgelere göre hazırlandı, bu araçlarda henüz denenmedi.
+Beş küçük açıklı projede, skill'li ve skill'siz birer çalıştırma yapıldı. Testler yalnızca **Claude** ile yapıldı; Codex CLI 0.180.0 (tek proje kurulumu) ve Gemini CLI 0.74.1 (tek proje, bütün projeler ve GitHub'dan kurulum) skill'i buluyor, ama bu araçlarda bir denetim çalıştırılmadı. ChatGPT web, Gemini web ve Antigravity adımları belgelere dayanıyor, denenmedi.
 
 | | Skill'li | Skill'siz |
 |---|---|---|
