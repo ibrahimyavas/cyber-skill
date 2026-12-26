@@ -1,6 +1,6 @@
 # web-guvenlik
 
-Web uygulamalarında ve SQL katmanında güvenlik açıklarını bulan, ciddi olanları kapatan ve kapandığını yerel testle gösteren bir [Claude Code](https://claude.com/claude-code) skill'i.
+Web uygulamalarında ve SQL katmanında güvenlik açıklarını bulan, ciddi olanları kapatan ve kapandığını yerel testle gösteren bir yapay zekâ skill'i. **Claude Code**, **ChatGPT / Codex**, **Gemini CLI** ve **Antigravity** aynı `SKILL.md` klasörünü kullanır; skill desteği olmayan ChatGPT ve Gemini web hesapları için ayrı bir talimat dosyası vardır.
 
 Öncelikli teknolojiler: Node.js/TypeScript (Express, Next.js, Prisma, Supabase) ve Python (Flask, Django, FastAPI, SQLAlchemy). SQL ve genel web kuralları başka dillerde de geçerlidir.
 
@@ -9,31 +9,67 @@ Web uygulamalarında ve SQL katmanında güvenlik açıklarını bulan, ciddi ol
 
 ## Kurulum
 
-macOS / Linux:
+Önce depoyu indirin:
 
 ```bash
 git clone https://github.com/ibrahimyavas/cyber-skill.git
-mkdir -p ~/.claude/skills
-cp -r cyber-skill/web-guvenlik ~/.claude/skills/
 ```
 
-Windows (PowerShell):
+Sonra `web-guvenlik` klasörünü kullandığınız aracın skill dizinine kopyalayın:
+
+| Araç | Bütün projeler için | Tek proje için |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex (CLI, IDE) | `~/.agents/skills/` | `.agents/skills/` |
+| Gemini CLI | `~/.agents/skills/` | `.agents/skills/` |
+| Antigravity CLI | `~/.agents/skills/` | `.agents/skills/` |
+| Antigravity IDE | `~/.gemini/config/skills/` | `.agents/skills/` |
+
+Örnek, `~/.agents/skills/` için (diğerlerinde yalnızca yolu değiştirin):
+
+```bash
+# macOS / Linux
+mkdir -p ~/.agents/skills
+cp -r cyber-skill/web-guvenlik ~/.agents/skills/
+```
 
 ```powershell
-git clone https://github.com/ibrahimyavas/cyber-skill.git
-New-Item -ItemType Directory -Force "$HOME\.claude\skills"
-Copy-Item -Recurse cyber-skill\web-guvenlik "$HOME\.claude\skills\"
+# Windows
+New-Item -ItemType Directory -Force "$HOME\.agents\skills"
+Copy-Item -Recurse cyber-skill\web-guvenlik "$HOME\.agents\skills\"
 ```
 
-Test örneklerini kurmak istemiyorsanız kopyaladığınız klasördeki `evals/` dizinini silebilirsiniz. Hazır paket: [`paket/web-guvenlik.skill`](paket/web-guvenlik.skill). Tarama betiği için Python 3.9 veya üstü gerekir; ek paket gerekmez.
+Gemini CLI depodan doğrudan da kurabilir:
+
+```bash
+gemini skills install https://github.com/ibrahimyavas/cyber-skill.git --path web-guvenlik
+```
+
+Test örneklerini istemiyorsanız kopyaladığınız klasördeki `evals/` dizinini silebilirsiniz. Tarama betiği için Python 3.9 veya üstü gerekir; ek paket gerekmez.
+
+### ChatGPT web
+
+- **Business, Enterprise, Edu, Healthcare:** Kenar çubuğunda Plugins → Skills → Add → Upload from your computer yolundan [`paket/web-guvenlik.zip`](paket/web-guvenlik.zip) dosyasını yükleyin. Yöneticinizin skill yüklemeye izin vermiş olması gerekir. Sohbette `@` ile seçin.
+- **Diğer hesaplar:** Özel GPT oluşturabiliyorsanız [`sohbet/talimat.md`](sohbet/talimat.md) içeriğini Instructions alanına yapıştırın, [`web-guvenlik/references/`](web-guvenlik/references/) içindeki 7 dosyayı Knowledge bölümüne yükleyin.
+
+### Gemini web
+
+Yeni bir Gem oluşturun, [`sohbet/talimat.md`](sohbet/talimat.md) içeriğini talimat alanına yapıştırın ve [`web-guvenlik/references/`](web-guvenlik/references/) içindeki 7 dosyayı bilgi olarak ekleyin.
+
+> Özel GPT ve Gem sürümü yalnızca verdiğiniz kodu inceler ve düzeltme önerir. Projenizi kendisi gezmez, testleri sizin çalıştırmanız gerekir. Kod yapıştırmadan önce gerçek anahtarları ve kişisel verileri çıkarın.
 
 ## Kullanım
 
-Projenizin klasöründe Claude Code'u açın ve şunlardan birini yazın:
+Projenizin klasöründe aracı açın ve skill'i adıyla çağırın:
 
-- `/web-guvenlik`
-- "Bu projede güvenlik açığı var mı, bul ve kapat"
-- "Yayına almadan önce güvenlik kontrolü yap, sadece rapor ver"
+| Araç | Çağırma |
+|---|---|
+| Claude Code, Antigravity CLI | `/web-guvenlik` |
+| Codex | `$web-guvenlik` |
+| ChatGPT web | `@` ile seçin |
+| Gemini CLI, Antigravity IDE | "web-guvenlik skill'ini kullan" yazın |
+
+Yanına isteğinizi ekleyebilirsiniz: "Bu projede güvenlik açığı var mı, bul ve kapat" ya da "Yayına almadan önce kontrol et, sadece rapor ver". Skill görünmüyorsa Gemini CLI ve Antigravity CLI'da `/skills reload` yazın, diğerlerinde aracı yeniden başlatın.
 
 Skill kodunuzu değiştirir. Önce commit atın ya da yedek alın.
 
@@ -66,7 +102,7 @@ python web-guvenlik/scripts/scan.py <proje-dizini>
 
 ## Test sonuçları
 
-Beş küçük açıklı projede, skill'li ve skill'siz birer çalıştırma yapıldı.
+Beş küçük açıklı projede, skill'li ve skill'siz birer çalıştırma yapıldı. Testler yalnızca **Claude** ile yapıldı; ChatGPT/Codex, Gemini ve Antigravity kurulumları resmî belgelere göre hazırlandı, bu araçlarda henüz denenmedi.
 
 | | Skill'li | Skill'siz |
 |---|---|---|

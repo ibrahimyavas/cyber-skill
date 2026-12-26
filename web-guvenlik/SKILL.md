@@ -40,7 +40,7 @@ Orta ve düşükleri kendiliğinden düzeltmemenin nedeni, kullanıcının küç
 python <skill-dizini>/scripts/scan.py <proje-dizini>
 ```
 
-Betik iki şey verir: giriş noktaları (route'lar) ve şüpheli satırlar. İkisi de yalnızca başlangıçtır; betik erişim denetimi eksiklerini göremez ve güvenli satırları da işaretler. Python yoksa aynı aramayı Grep ile yap.
+Betik iki şey verir: giriş noktaları (route'lar) ve şüpheli satırlar. İkisi de yalnızca başlangıçtır; betik erişim denetimi eksiklerini göremez ve güvenli satırları da işaretler. `<skill-dizini>` bu `SKILL.md` dosyasının bulunduğu klasördür; `python` komutu yoksa `python3` ya da `py` dene. Python hiç yoksa ya da araç betiği çalıştırmana izin vermiyorsa aynı aramayı kendi arama aracınla yap.
 
 İlgili referansları oku:
 - `references/sql.md`: SQL/NoSQL sorgusu, migration, saklı yordam, Supabase/Postgres RLS varsa

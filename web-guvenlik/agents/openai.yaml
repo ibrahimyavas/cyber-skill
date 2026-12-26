@@ -1,0 +1,6 @@
+interface:
+  display_name: "Web ve SQL Güvenliği"
+  short_description: "Web ve SQL açıklarını bulur, ciddi olanları kapatır, testle doğrular"
+  default_prompt: "$web-guvenlik ile bu projedeki güvenlik açıklarını bul, kritik ve yüksek olanları kapat."
+policy:
+  allow_implicit_invocation: true
